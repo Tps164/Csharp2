@@ -35,11 +35,12 @@ namespace Csharp2
 
         public void GetMostPowerful()
         {
-            var j = inventory.OrderByDescending(x => x.GetPower());
-            Console.WriteLine($"Самый мощный артефакт в магазине: \n");
-            foreach(var i in j)
+            var j = inventory.OrderByDescending(x => x.GetPower()).FirstOrDefault();
+
+            if(j != null)
             {
-                i.ShowInfo();
+                Console.WriteLine($"Самый мощный артефакт в магазине: \n");
+                j.ShowInfo();
             }
         }
 
