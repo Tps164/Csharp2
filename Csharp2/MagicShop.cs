@@ -49,6 +49,38 @@ namespace Csharp2
             var sum = inventory.Sum(x => x.GetPrice());
             Console.WriteLine($"Общая стоимость всех товаров на складе: {sum}");
         }
+
+        public void ShowItemsByCategory()
+        {
+            var groups = inventory.GroupBy(x => x.GetRarity());
+
+            foreach(var group in groups)
+            {
+                Console.WriteLine("Редкость: ");
+                foreach(var item in group)
+                {
+                    item.ShowInfo();
+                }
+            }
+        }
+
+        public bool HasItemMoreExpensiveThan(decimal targetPrice)
+        {
+            return inventory.Any(x => x.GetPrice() > targetPrice);
+
+        }
+
+        public void ShowTopChear(int count)
+        {
+            var cheapItems = inventory.OrderBy(x => x.GetPrice()).Take(count);
+
+            Console.WriteLine($"Топ {count} самых дешевых товаров: ");
+            foreach(var item in cheapItems)
+            {
+                item.ShowInfo();
+            }
+        }
+
         
     }
 }

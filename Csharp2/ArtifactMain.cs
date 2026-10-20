@@ -23,6 +23,12 @@ namespace Csharp2
             shop.GetMostPowerful();
 
             shop.GetTotalShopValue();
+
+            shop.ShowItemsByCategory();
+
+            shop.HasItemMoreExpensiveThan(100);
+
+            shop.ShowTopChear(3);
         }
     }
 }
