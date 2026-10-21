@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Csharp2
+namespace Csharp2.MagicShop
 {
     internal class MagicShop
     {
@@ -56,7 +56,7 @@ namespace Csharp2
 
             foreach(var group in groups)
             {
-                Console.WriteLine("Редкость: ");
+                Console.WriteLine($"Редкость: {group.Key}");
                 foreach(var item in group)
                 {
                     item.ShowInfo();

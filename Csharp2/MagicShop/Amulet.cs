@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Csharp2
+namespace Csharp2.MagicShop.MagicShop
 {
     internal class Amulet : Artifact
     {
