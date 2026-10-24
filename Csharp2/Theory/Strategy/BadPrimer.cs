@@ -2,9 +2,22 @@
 using System.Collections.Generic;
 using System.Text;
 
+/*
+ * ПЛОХОЙ ПРИМЕР:
+ *  Нарушение паттерна SOLID
+ */
+
+
 namespace Csharp2.Theory.Strategy
 {
-    internal class Hero
+    enum GunType
+    {
+        WaterGun,
+        Plunger,
+        Broom
+    }
+
+    internal class BadPrimer
     {
         public String Name = "Сквидвард";
         

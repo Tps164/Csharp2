@@ -2,9 +2,11 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Csharp2.Theory.Strategy
+namespace Csharp2.Theory.Strategy.Strategies
 {
-    internal interface Interface1
+    internal interface IWeapon
     {
+        void Shoot();
+    
     }
 }
