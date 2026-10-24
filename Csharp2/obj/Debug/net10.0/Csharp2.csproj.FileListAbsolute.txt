@@ -14,3 +14,11 @@ C:\Users\Maksim\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.genruntim
 C:\Users\Maksim\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\ref\Csharp2.dll
 C:\Users\Maksim\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.csproj.Up2Date
 C:\Users\Maksim\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.sourcelink.json
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.AssemblyInfoInputs.cache
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.AssemblyInfo.cs
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.csproj.CoreCompileInputs.cache
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.sourcelink.json
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.dll
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\refint\Csharp2.dll
+C:\Users\m9789\source\repos\Csharp2\Csharp2\obj\Debug\net10.0\Csharp2.pdb

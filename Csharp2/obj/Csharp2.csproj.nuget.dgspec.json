@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Maksim\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj": {}
+    "C:\\Users\\m9789\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Maksim\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj": {
+    "C:\\Users\\m9789\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Maksim\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj",
+        "projectUniqueName": "C:\\Users\\m9789\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj",
         "projectName": "Csharp2",
-        "projectPath": "C:\\Users\\Maksim\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj",
-        "packagesPath": "C:\\Users\\Maksim\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Maksim\\source\\repos\\Csharp2\\Csharp2\\obj\\",
+        "projectPath": "C:\\Users\\m9789\\source\\repos\\Csharp2\\Csharp2\\Csharp2.csproj",
+        "packagesPath": "C:\\Users\\m9789\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\m9789\\source\\repos\\Csharp2\\Csharp2\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Maksim\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\m9789\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -67,7 +67,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
