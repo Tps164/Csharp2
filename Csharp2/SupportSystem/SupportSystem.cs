@@ -55,7 +55,7 @@ namespace Csharp2.SupportSystem
 
         public void searchEmployees(int item)
         {
-            if (idEmployees.ContainsKey(item)) // че делает ContainsKey?
+            if (idEmployees.ContainsKey(item)) // есть ли у нас ключ item в книге? (true/false)
                 Console.WriteLine($"Найден новый сотрудник: {idEmployees[item]}");
             else
                 Console.WriteLine("Сотрудник с таким ID не найден.");
