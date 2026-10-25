@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Csharp2.MagicShop.MagicShop;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
