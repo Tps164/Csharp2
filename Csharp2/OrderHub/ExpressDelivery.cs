@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Csharp2.OrderHub
+{
+    internal class ExpressDelivery : IDeliveryStrategy
+    {
+        public decimal CalculateCost(decimal orderWeigth, decimal distanceKm)
+        {
+            return (10 * orderWeigth) + (15 * distanceKm) + 200;
+        }
+    }
+}
