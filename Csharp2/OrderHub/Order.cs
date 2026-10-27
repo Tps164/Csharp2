@@ -12,9 +12,9 @@ namespace Csharp2.OrderHub
         public decimal Weight { get; }
         public decimal DistanceKm { get; }
         public string Status { get; set; }
-        private IDeliveryStrategy _deliveryStrategy; // че это? // тип можно обращаться без this?
+        private IDeliveryStrategy _deliveryStrategy; // поле хранит объект интерфэйса, _ - чтобы отличать поле класса от поля передамаемого в конструкторе
 
-        public Order(int Id, string ClientName, decimal ItemPrice, decimal Weigth, decimal Distance, string Status, IDeliveryStrategy deliveryStrategy)
+        public Order(int Id, string ClientName, decimal ItemPrice, decimal Weigth, decimal DistanceKm, string Status, IDeliveryStrategy deliveryStrategy)
         {
             if(ItemPrice <= 0 || Weigth <= 0)
             {
@@ -24,8 +24,9 @@ namespace Csharp2.OrderHub
             this.Id = Id;
             this.ClientName = ClientName;
             this.ItemPrice = ItemPrice;
-            this.Weight = Weight;
+            this.Weight = Weigth;
             this.DistanceKm = DistanceKm;
+
             this.Status = "Created";
             _deliveryStrategy = deliveryStrategy;
         }

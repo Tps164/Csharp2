@@ -6,8 +6,9 @@ namespace Csharp2.OrderHub
 {
     internal class OrderProcessor
     {
-        public List<Order> Orders { get; } = new List<Order>(); // че это?? втф типо сделали лист токо на получение данных?
+        public List<Order> Orders { get; } = new List<Order>(); // создали список с автосвойством только для чтения ссылки { get; }
 
+        // События
         public event Action<Order>? OrderProcessed; // срабатывает при успешной обработке заказа
         public event Action<Order, string>? OrderFailed; // срабатывает при неудаче
 
@@ -22,18 +23,17 @@ namespace Csharp2.OrderHub
             {
                 order.GetTotalCost();
                 order.Status = "Processed";
-                OrderProcessed; // как?
-            } catch
+                OrderProcessed?.Invoke(order); // если никто не подписался, программа не упадет, Invoke - оператор безопасного вызова
+            } catch (Exception ex)
             {
                 order.Status = "Failed";
-                OrderFailed;
-                ex.Message();
+                OrderFailed?.Invoke(order, ex.Message); // вызываем ошибку, передаем заказ и текст ошибки
             }
         }
 
-        public List<Order> FilterOrders(Func<Order, bool> predicate) // че такое предикат? че такое Func?
+        public List<Order> FilterOrders(Func<Order, bool> predicate) // делигат, принимающий заказ и возвращающий true/false
         {
-            return predicate.Where(predicate).List; // а по какому признаку фильтровать?
+            return Orders.Where(predicate).List; // а по какому признаку фильтровать?
         }
 
 

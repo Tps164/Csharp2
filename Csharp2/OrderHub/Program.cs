@@ -10,7 +10,15 @@ namespace Csharp2.OrderHub
         {
             OrderProcessor orderProcessor = new OrderProcessor();
 
-            orderProcessor => $"[УСПЕХ] Заказ #{order.Id} для {order.ClientName}. Итого к оплате: {order.GetTotalCost()} руб.";
+            orderProcessor.OrderProcessed += order =>
+            {
+                $"[УСПЕХ] Заказ #{order.Id} для {order.ClientName}. Итого к оплате: {order.GetTotalCost()} руб."; // че значит?
+            };
+
+            orderProcessor.OrderFailed += order => // как это работает
+            {
+                Console.WriteLine($"[ОШИБКА] Заказ #{order.Id} отклонен. Причина: {error}");
+            };
         }
     }
 }

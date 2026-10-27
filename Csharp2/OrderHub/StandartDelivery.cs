@@ -8,7 +8,7 @@ namespace Csharp2.OrderHub
     {
         public decimal CalculateCost(decimal orderWeigth, decimal distanceKm)
         {
-            return (25 * orderWeigth) + (30 * distanceKm) + 500;
+            return (10 * orderWeigth) + (15 * distanceKm) + 200;
         }
     }
 }

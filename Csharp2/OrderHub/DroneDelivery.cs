@@ -10,8 +10,9 @@ namespace Csharp2.OrderHub
         public decimal CalculateCost(decimal orderWeigth, decimal distanceKm)
         {
 
-            if (orderWeigth > 5.0m) return ArgumentException("Вес превышает лимит дрона (5 кг)!"); // че такое m?
-            else return (25 * orderWeigth) + (30 * distanceKm) + 500;
+            if (orderWeigth > 5.0m) // для decimal нужен суффикс m
+                throw new ArgumentException("Вес превышает лимит дрона (5 кг)!"); // исключение
+            else return (50 * distanceKm) + 300;
         }
     }
 }
