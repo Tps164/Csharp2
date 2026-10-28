@@ -18,7 +18,7 @@ namespace Csharp2.OrderHub
         {
             if(ItemPrice <= 0 || Weigth <= 0)
             {
-                ArgumentException();
+                throw new ArgumentException();
             }
 
             this.Id = Id;
