@@ -1,17 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Transactions;
+using Csharp2.Transaction_Alert_Engine;
+
 
 namespace Csharp2.TransactionAlertEngine
 {
     internal class SecurityAuditService
     {
-        private int counti { get; set; } // зачем на доступ к этому полю? если с модификатором private, мы видим его в этом методе, для чего другим классам счетчик?
+        public int IncidentCount { get; private set; } // запретели менять
+
         public void OnSuspiciousTransactionDetected(Transaction transaction, string reason) 
         {
-            counti++;
-            Console.WriteLine($"Счетчик увеличен: {counti}");
+            IncidentCount++;
+            Console.WriteLine($"Счетчик увеличен: {IncidentCount}");
             Console.WriteLine($"Детали транзакции: id: {transaction.Id}"); // как обратиться к полю?
 
         }
