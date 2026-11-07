@@ -31,6 +31,11 @@ namespace Csharp2.SmartClimateControl
         public List<ClimateData> QueryMetrics(Func<ClimateData, bool> filter)
         {
             ClimateDateList.Where(filter);
+
+            foreach(var el in ClimateDateList)
+            {
+                Console.WriteLine(el.RoomName);
+            }
         }
 
         public double ComputeAverage(Func<ClimateData, bool> filter, Func<ClimateData, double> selector)
