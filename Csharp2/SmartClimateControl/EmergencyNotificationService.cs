@@ -7,15 +7,12 @@ namespace Csharp2.SmartClimateControl
     internal class EmergencyNotificationService
     {
         private int _alarmCount;
-        public int AlarmCount { get; private set; } => _alarmCount; // что это значит?
+        public int AlarmCount => _alarmCount; // грубо говоря геттер
 
-        public void EventHandler(ClimateData data, string msg) 
+        public void EventHandler(ClimateData data, string msg)
         {
-            AlarmCount++; // как я увеличу, если свйоство на private?
-            Console.WriteLine($"Название комнаты: {data.RoomName}, Аварийное значение: {0}, описание: {msg}"); // а как понять какой значение аварийное?
+            _alarmCount++;
+            Console.WriteLine($"Комната: {data.RoomName} | T: {data.Temperature}°C, CO2: {data.Co2Level} | Причина: {msg}");
         }
-
-
-
     }
 }

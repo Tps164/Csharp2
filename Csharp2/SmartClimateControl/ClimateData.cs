@@ -7,11 +7,11 @@ namespace Csharp2.SmartClimateControl
 {
     internal class ClimateData
     {
-        public string RoomName { get; set; }
-        public double Temperature { get; set; }
-        public double Humidity { get; set; }
-        public int Co2Level { get; set; }
-        public DateTime Timestamp { get; set; } // че это за тип? и как этим пользоваться?
+        public string RoomName { get; }
+        public double Temperature { get; }
+        public double Humidity { get; }
+        public int Co2Level { get; }
+        public DateTime Timestamp { get; } // че это за тип? и как этим пользоваться?
 
         public ClimateData(string RoomName, double Temperature, double Humidity, int Co2Level)
         {
@@ -24,7 +24,8 @@ namespace Csharp2.SmartClimateControl
             this.Temperature = Temperature;
             this.Humidity = Humidity;
             this.Co2Level = Co2Level;
-            this.Timestamp = DateTime.Now;
+            this.Timestamp = DateTime.Now; // Timestamp = timestamp ?? DateTime.Now;
+
         }
 
     }

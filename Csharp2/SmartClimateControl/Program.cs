@@ -13,9 +13,10 @@ namespace Csharp2.SmartClimateControl
             ClimateHub climateHub = new ClimateHub();
             EmergencyNotificationService emergencyNotificationService = new EmergencyNotificationService();
 
-            emergencyNotificationService += climateHub.AlertTriggered;
+            climateHub.AlertTriggered += emergencyNotificationService.EventHandler; // Она регистрирует метод EventHandler в списке рассылки AlertTriggered
 
-            climateHub.NormalMetricsReceived => Console.WriteLine("[ОК] Показание в {RoomName} стабильны.");
+            // когда данные в норме, сработает этот вывод в консоль
+            climateHub.NormalMetricsReceived += data => Console.WriteLine($"[ОК] Показания в {data.RoomName} стабильны."); // принимает data, и печатает ее в консоль. И сразу привязали к событию NormalMetricsReceived.
 
             var r1 = new ClimateData("Серверная", 42.5, 30, 450);
             var r2 = new ClimateData("Гостинная", 22.0, 45, 600);
@@ -34,11 +35,16 @@ namespace Csharp2.SmartClimateControl
             climateHub.Analyze(r3, b => b.Temperature >= 35.0 || b.Co2Level >= 1000, "Опасно, температура выше 35.0 ИЛИ уровень CO₂ превышает 1000.");
             climateHub.Analyze(r4, b => b.Temperature >= 35.0 || b.Co2Level >= 1000, "Опасно, температура выше 35.0 ИЛИ уровень CO₂ превышает 1000.");
 
-            climateHub.QueryMetrics(b => b.Humidity >= 40);
+            var humidRooms = climateHub.QueryMetrics(b => b.Humidity >= 40); // метод возвратит список
+            Console.WriteLine("\nКомнаты с влажностью >= 40%");
+            foreach (var room in humidRooms)
+            {
+                Console.WriteLine($"Комната: {room.RoomName}, Влажность: {room.Humidity}%");
+            }
 
-            climateHub.ComputeAverage(b => b.Co2Level <= 900);
-
-            emergencyNotificationService.AlarmCount();
+            Console.WriteLine($"Средняя температура: {climateHub.ComputeAverage(b => b.Co2Level <= 900, b => b.Temperature):F1}°C");
+            
+            Console.WriteLine($"Всего тревог: {emergencyNotificationService.AlarmCount}");
         }
     }
 }

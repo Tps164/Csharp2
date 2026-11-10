@@ -20,28 +20,22 @@ namespace Csharp2.SmartClimateControl
         {
             if (anomalyRule(data))
             {
-                AlertTriggered.Invoke(data, alertmsg);
+                AlertTriggered?.Invoke(data, alertmsg); // нужно ставить '?', Если на AlertTriggered никто не подписывался, в переменной будет лежать null.  
             }
             else
             {
-                NormalMetricsReceived(data);
+                NormalMetricsReceived?.Invoke(data);
             }
         }
 
         public List<ClimateData> QueryMetrics(Func<ClimateData, bool> filter)
         {
-            ClimateDateList.Where(filter);
-
-            foreach(var el in ClimateDateList)
-            {
-                Console.WriteLine(el.RoomName);
-            }
+            return ClimateDateList.Where(filter).ToList();
         }
 
         public double ComputeAverage(Func<ClimateData, bool> filter, Func<ClimateData, double> selector)
         {
-            ClimateDateList.Where(filter).Average(selector); // фильтрует и считает среднее арифметическое значение
+            return ClimateDateList.Where(filter).Average(selector); // фильтрует и считает среднее арифметическое значение
         }
-
     }
 }
