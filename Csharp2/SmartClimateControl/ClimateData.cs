@@ -13,17 +13,18 @@ namespace Csharp2.SmartClimateControl
         public int Co2Level { get; set; }
         public DateTime Timestamp { get; set; } // че это за тип? и как этим пользоваться?
 
-        public ClimateData(string RoomName, double Temperature, double Humidity, int Co2Level, DateTime Timestamp)
+        public ClimateData(string RoomName, double Temperature, double Humidity, int Co2Level)
         {
             if (RoomName == null || RoomName == "")
             {
-                throw new ArgumentException(); // оно выбрасывает причину ошибки?
+                throw new ArgumentException(); // чтобы передать конкретную причину, нужно передать внутрь скобок строку, либо ничего
             }
+
             this.RoomName = RoomName;
             this.Temperature = Temperature;
             this.Humidity = Humidity;
             this.Co2Level = Co2Level;
-            this.Timestamp = Timestamp;
+            this.Timestamp = DateTime.Now;
         }
 
     }
