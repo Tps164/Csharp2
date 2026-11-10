@@ -13,7 +13,7 @@ namespace Csharp2.SmartClimateControl
         public int Co2Level { get; }
         public DateTime Timestamp { get; } // че это за тип? и как этим пользоваться?
 
-        public ClimateData(string RoomName, double Temperature, double Humidity, int Co2Level)
+        public ClimateData(string RoomName, double Temperature, double Humidity, int Co2Level, DateTime? timestamp = null)
         {
             if (RoomName == null || RoomName == "")
             {
@@ -24,7 +24,8 @@ namespace Csharp2.SmartClimateControl
             this.Temperature = Temperature;
             this.Humidity = Humidity;
             this.Co2Level = Co2Level;
-            this.Timestamp = DateTime.Now; // Timestamp = timestamp ?? DateTime.Now;
+            Timestamp = timestamp ?? DateTime.Now; // '??' - Если слева не null — возьми его. Если слева null — возьми то, что справа
+            // this.Timestamp = DateTime.Now; 
 
         }
 
