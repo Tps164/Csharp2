@@ -6,21 +6,44 @@ namespace Csharp2.SubscriptionBillingEngine
 {
     internal class BillingEngine
     {
-        public event Action<User> Subscriptioenxtension;
-        public event Action<User, int> NoCharges;
+        public event Action<User, decimal>? SubscriptionRenewed; // (передает юзера и списанную сумму)
+        public event Action<User, decimal>? ChargeFailed; // (передает юзера и сумму нехватки)
 
-        public void GDF(User user, int discount, Func<User, int, int> discountRules, int debitAmount) // абстрактно в Program: discountRules(user1, b => b.)
+        private List<User> _users = new();
+
+        public void AddUser(User user)
         {
-            if(discountRules(user, discount) >= user.CurrentBalance)
+            _users.Add(user);
+        }
+
+        // Метод списания
+
+        public void ProcessSubscription(User user, Func<User, decimal, decimal> discountRules, decimal finalCost) // абстрактно в Program: discountRules(user1, b => b.)
+        {
+            if(user.CurrentBalance >= finalCost)
             {
-                user.CurrentBalance -= debitAmount;
-                user.Status = "Активна";
-                Subscriptioenxtension?.Invoke(user);
+                user.CurrentBalance -= finalCost;
+                user.IsActive = true;
+                SubscriptionRenewed?.Invoke(user, finalCost);
+                //discountRules(user, finalCost);
             } else
             {
-                user.Status = "Неактивна";
-                NoCharges?.Invoke(user, user.CurrentBalance - discount);
+                user.IsActive = false;
+                ChargeFailed?.Invoke(user, finalCost - user.CurrentBalance);
             }
         }
+
+        // Методы фильтрации
+
+        public List<User> UserFiltering(Func<User, bool> filter)
+        {
+            return _users.Where(filter).ToList();
+        }
+
+        public decimal CalculationTotalBalance(Func<User, bool> filter)
+        {
+            return _users.Where(filter).Select(b => b.CurrentBalance).Sum();
+        }
+
     }
 }

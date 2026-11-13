@@ -6,15 +6,17 @@ namespace Csharp2.SubscriptionBillingEngine
 {
     internal class SendingNotifications
     {
-        public void SendNotification()
+        
+        // При успехе
+        public void ReplenishmentSuccess(User user, decimal amount)
         {
-            if(Subscriptioenxtension) // При успехе
-            {
+            Console.WriteLine($"Попдписка продлена! Ваш баланс: {user.CurrentBalance}"); // как обратить?
+        }
 
-            } else if(NoCharges) // При нехватке средств
-            {
-
-            }
+        // При нехватке средств
+        public void LackOfFunds(User user, decimal amount)
+        {
+            Console.WriteLine($"Нехватка средств! Приостановка доступа к сервису!");
         }
     }
 }
