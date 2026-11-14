@@ -18,20 +18,33 @@ namespace Csharp2.SubscriptionBillingEngine
 
         // Метод списания
 
-        public void ProcessSubscription(User user, Func<User, decimal, decimal> discountRules, decimal finalCost) // абстрактно в Program: discountRules(user1, b => b.)
+        // как этот метод будет работать в программ?? (что будет передавать в discountRules
+        public void ProcessSubscription(User user, Func<User, decimal> discountRules) // , decimal discount) // абстрактно в Program: discountRules(user1, b => b.)
         {
-            if(user.CurrentBalance >= finalCost)
+            //decimal finalCost = CalculatePrice(user, discount);
+
+            decimal finalCost = discountRules(user);
+
+            if(user.CurrentBalance >= finalCost) 
             {
                 user.CurrentBalance -= finalCost;
                 user.IsActive = true;
-                SubscriptionRenewed?.Invoke(user, finalCost);
-                //discountRules(user, finalCost);
+                SubscriptionRenewed?.Invoke(user, finalCost); // что будет с этим? все методы которые слушают событие SubscriptionRenewed, вызовуться, с этими аргументами?
             } else
             {
                 user.IsActive = false;
                 ChargeFailed?.Invoke(user, finalCost - user.CurrentBalance);
             }
         }
+
+        //public decimal CalculatePrice(User user, decimal discount)
+        //{
+        //    if(discount < 0 || discount > 100)
+        //    {
+        //        throw new ArgumentException();
+        //    }
+        //    return (user.BaseCost * (100 - discount)) / 100;
+        //}
 
         // Методы фильтрации
 

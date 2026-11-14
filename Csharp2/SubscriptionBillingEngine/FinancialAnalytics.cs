@@ -8,9 +8,9 @@ namespace Csharp2.SubscriptionBillingEngine
     {
         public decimal TotalAmount { get; private set; }
 
-        public decimal СountTotalAmount(User user, decimal chargedAmount) 
+        public void СountTotalAmount(User user, decimal chargedAmount) 
         {
-            return TotalAmount =+ chargedAmount;
+            TotalAmount += chargedAmount;
         }
 
         // зачем принимать user? (этот класс будет в подпиcчиках? я верно понял чтобы сделаться подписчиком события,
