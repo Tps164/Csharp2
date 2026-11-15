@@ -6,6 +6,8 @@ namespace Csharp2.HighFrequencyTradeEngine
 {
     internal class Order
     {
+        // Свойства с корректно ограниченными аксессорами
+
         public int Id { get; }
         public string Name { get; }
         public string TypeActive {  get; }
