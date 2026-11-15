@@ -7,25 +7,26 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-Hero hero = new("Squidward");
-
-hero.Attack();
-
-hero.SetWeapon(new Broom());
-
-hero.Attack();
-
-hero.SetWeapon(new Plunger());
-
-hero.Attack();
-
-Console.ReadLine();
-
 namespace Csharp2.Theory.Strategy
 {
-    internal class Program
+    internal class StrategyDemo
     {
-        
+        public static void Run()
+        {
+            Hero hero = new("Squidward");
 
+            hero.Attack();
+
+            hero.SetWeapon(new Broom());
+
+            hero.Attack();
+
+            hero.SetWeapon(new Plunger());
+
+            hero.Attack();
+
+            Console.ReadLine();
+
+        }
     }
 }

@@ -1,161 +1,161 @@
-﻿using Csharp2.EmployeeAnalytics;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿//using Csharp2.EmployeeAnalytics;
+//using System;
+//using System.Collections.Generic;
+//using System.Text;
 
-namespace Csharp2.Theory.DelegatesAndEvents
-{
-    internal class delegates
-    {
-        /*
-        Делегаты - это ссылки на методы
-        Есть два вида делегатов:
-        1. Singlecast - ссылается на один метод
-        2. Multicast - ссылается на несколько методов одновременно(с одинаковой сингатурой)
+//namespace Csharp2.Theory.DelegatesAndEvents
+//{
+//    internal class delegates
+//    {
+//        /*
+//        Делегаты - это ссылки на методы
+//        Есть два вида делегатов:
+//        1. Singlecast - ссылается на один метод
+//        2. Multicast - ссылается на несколько методов одновременно(с одинаковой сингатурой)
         
-        Если наш код не может быть исполнен без вызова внешнего кода, то нужно выбрать делигат. Че это значит?
+//        Если наш код не может быть исполнен без вызова внешнего кода, то нужно выбрать делигат. Че это значит?
         
-        */
+//        */
 
-        // не понял зачем нужны делигаты и где их применять
-
-
-        public delegate void NoParameters();
-
-        public delegate string WithParameters(string name1, string name2);
-
-        static void Main()
-        {
-            // без параметров
-            NoParameters noPrm = new(ShowMassage1); // Singlecast
-
-            noPrm += ShowMassage3; // Multicast // можем прибавлять и удалять методы
-
-            noPrm(); // вызов
-
-            Console.ReadLine();
-
-            // с параметрами
-            WithParameters withPrm = new(ShowMassage2);
-
-            string value = withPrm("Boris", "Ivan");
-
-            Console.WriteLine(value);
-
-            Console.ReadLine();
-
-            // с анонимной функцией
-            NoParameters noPrm2 = delegate ()
-            { // чтобы не выносить логику в отд метод, можно сделать так
-                Console.WriteLine($"Have fun!");
-            };
-
-            // noPrm2();
-
-            Test(noPrm2);
-
-            Console.ReadLine();
-        }
-
-        private static void Test(NoParameters noPrm)
-        { // можно просить делегат в параметрах(т.к. это тип данных)
-            noPrm2();
-        }
-
-        private static void ShowMassage1()
-        {
-            Console.WriteLine("Have fun!");
-        }
-
-        private static void ShowMassage3() => Console.WriteLine($"See you!");
-
-        private static string ShowMassage2(string name1, string name2)
-        {
-            Console.WriteLine($"{name1}, {name2} Have fun!");
-
-            return "hey sigma";
-        }
+//        // не понял зачем нужны делигаты и где их применять
 
 
+//        public delegate void NoParameters();
 
-        // классный пример (я тож его плохо понял)
+//        public delegate string WithParameters(string name1, string name2);
 
-        // ДЕЛИГАТ
+//        static void Main()
+//        {
+//            // без параметров
+//            NoParameters noPrm = new(ShowMassage1); // Singlecast
 
-        enum Position
-        { // перечесление с должностями компании
-            Manager,
-            VicePresident
-        }
+//            noPrm += ShowMassage3; // Multicast // можем прибавлять и удалять методы
 
-        class Employee
-        { // класс сотрудники с свойствами должности и бонусом(скоко денег получит сотр в конце года)
-            public Position Position { get; set; }
+//            noPrm(); // вызов
 
-            public int Bonus { get; set; }
-        }
+//            Console.ReadLine();
 
-        public delegate int CalculateBonus(Position position);
-        // делегат, который хранит ссылку на метод(который принимает позицию сотрудника,
-        // и высчитывает годовой бонус(int)).
-        // У каждого сотрудника в зависимости от должности будет разный годовой бонус
+//            // с параметрами
+//            WithParameters withPrm = new(ShowMassage2);
 
-        public CalculateBonus CalculateBonusForEmployee { get; set; } // свойство с типом нашего делегета, ждем от внешнего кода, метод с заданной сигнатурой
+//            string value = withPrm("Boris", "Ivan");
 
-        private void CalculateBonus(IEnumerable<Employee> employees)
-        {
-            foreach (var item in employees)
-            {
-                employees.Bonus = CalculateBonusForEmployee(employee.Position); // расчитываем бонус для каждого сотрудника
-            }
-        }
+//            Console.WriteLine(value);
 
-        // просим код из вне, помочь нам с расчетом бонуса(без это помощи наш метод не сможет обойтись)
+//            Console.ReadLine();
+
+//            // с анонимной функцией
+//            NoParameters noPrm2 = delegate ()
+//            { // чтобы не выносить логику в отд метод, можно сделать так
+//                Console.WriteLine($"Have fun!");
+//            };
+
+//            // noPrm2();
+
+//            Test(noPrm2);
+
+//            Console.ReadLine();
+//        }
+
+//        private static void Test(NoParameters noPrm)
+//        { // можно просить делегат в параметрах(т.к. это тип данных)
+//            noPrm2();
+//        }
+
+//        private static void ShowMassage1()
+//        {
+//            Console.WriteLine("Have fun!");
+//        }
+
+//        private static void ShowMassage3() => Console.WriteLine($"See you!");
+
+//        private static string ShowMassage2(string name1, string name2)
+//        {
+//            Console.WriteLine($"{name1}, {name2} Have fun!");
+
+//            return "hey sigma";
+//        }
 
 
-        // СОБЫТИЕ
 
-        class Employee
-        {
-            public int Id { get; set; }
-        }
+//        // классный пример (я тож его плохо понял)
 
-        public delegate void Congratulate(int employeeId); // делигат
+//        // ДЕЛИГАТ
 
-        public event Congratulate Congratulated; // событие
+//        enum Position
+//        { // перечесление с должностями компании
+//            Manager,
+//            VicePresident
+//        }
 
-        public void CongratulateEmployees(Ienumerable<Employee> employees)
-        {
-            foreach (Employee employee in employees)
-            {
-                // ... код бизнес логики... (начисление премии, рассылка, выдача путевок) (все что необходимо сделать, делаем сами. Помощь из вне не нужна)
+//        class Employee
+//        { // класс сотрудники с свойствами должности и бонусом(скоко денег получит сотр в конце года)
+//            public Position Position { get; set; }
 
-                // оповещение
-                Congratulated(employee.Id); // оповещяем через событие всех, что сотрудник с Id, поздравлен 
-            }
-        }
+//            public int Bonus { get; set; }
+//        }
 
-        // Не зависим от внешней логики. В таких случаеях уместно событие а не делигат
-    }
-}
+//        public delegate int CalculateBonus(Position position);
+//        // делегат, который хранит ссылку на метод(который принимает позицию сотрудника,
+//        // и высчитывает годовой бонус(int)).
+//        // У каждого сотрудника в зависимости от должности будет разный годовой бонус
 
-/*
-Событие: нет возвращаемого значения
-        вызов может сделан токо из внутри класса где объявлено событие(снаруже нельзя)
-        событие может быть объявлено на уровне интерфэйса
+//        public CalculateBonus CalculateBonusForEmployee { get; set; } // свойство с типом нашего делегета, ждем от внешнего кода, метод с заданной сигнатурой
 
-Делигат: есть возвращаемое значение
-        возможен вызов извне
-        нельзя исп в интерфэйсах
-        могут быть переданы в параметрах метода
+//        private void CalculateBonus(IEnumerable<Employee> employees)
+//        {
+//            foreach (var item in employees)
+//            {
+//                employees.Bonus = CalculateBonusForEmployee(employee.Position); // расчитываем бонус для каждого сотрудника
+//            }
+//        }
 
-ЕСЛИ НЕ ПОНЯТНО ЧТО БРАТЬ, БЕРИ СОБЫТИЕ
-*/
+//        // просим код из вне, помочь нам с расчетом бонуса(без это помощи наш метод не сможет обойтись)
 
-/*
-public delegate void Congratulate(int employeeId);
-public interface IMeneger
-{
-    event Congratulate Congratulated;
-}
-*/
+
+//        // СОБЫТИЕ
+
+//        class Employee
+//        {
+//            public int Id { get; set; }
+//        }
+
+//        public delegate void Congratulate(int employeeId); // делигат
+
+//        public event Congratulate Congratulated; // событие
+
+//        public void CongratulateEmployees(Ienumerable<Employee> employees)
+//        {
+//            foreach (Employee employee in employees)
+//            {
+//                // ... код бизнес логики... (начисление премии, рассылка, выдача путевок) (все что необходимо сделать, делаем сами. Помощь из вне не нужна)
+
+//                // оповещение
+//                Congratulated(employee.Id); // оповещяем через событие всех, что сотрудник с Id, поздравлен 
+//            }
+//        }
+
+//        // Не зависим от внешней логики. В таких случаеях уместно событие а не делигат
+//    }
+//}
+
+///*
+//Событие: нет возвращаемого значения
+//        вызов может сделан токо из внутри класса где объявлено событие(снаруже нельзя)
+//        событие может быть объявлено на уровне интерфэйса
+
+//Делигат: есть возвращаемое значение
+//        возможен вызов извне
+//        нельзя исп в интерфэйсах
+//        могут быть переданы в параметрах метода
+
+//ЕСЛИ НЕ ПОНЯТНО ЧТО БРАТЬ, БЕРИ СОБЫТИЕ
+//*/
+
+///*
+//public delegate void Congratulate(int employeeId);
+//public interface IMeneger
+//{
+//    event Congratulate Congratulated;
+//}
+//*/

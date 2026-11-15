@@ -33,7 +33,7 @@ namespace Csharp2.OrderHub
 
         public List<Order> FilterOrders(Func<Order, bool> predicate) // делигат, принимающий заказ и возвращающий true/false
         {
-            return Orders.Where(predicate).List; // а по какому признаку фильтровать?
+            return Orders.Where(predicate).ToList(); // а по какому признаку фильтровать?
         }
 
 

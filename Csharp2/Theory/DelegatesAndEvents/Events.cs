@@ -14,7 +14,7 @@ namespace Csharp2.Theory.DelegatesAndEvents
     internal class Events
     {
 
-        public static event Handler Stuck;
+        public static event Handler? Stuck;
 
         public void Main()
         {
@@ -30,5 +30,4 @@ namespace Csharp2.Theory.DelegatesAndEvents
             Console.WriteLine($"alpha: {alpha}, beta: {beta}");
         }
     }
-}
 }

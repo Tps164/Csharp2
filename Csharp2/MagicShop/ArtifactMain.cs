@@ -8,7 +8,7 @@ namespace Csharp2.MagicShop.MagicShop
     {
         public static void ArtifactMain1()
         {
-            MagicShop shop = new MagicShop();
+            MagicShoping shop = new MagicShoping();
 
             shop.AddArtifact(new Staff("Посох лоховской", 500, 41, "Легендарный", 100));
             shop.AddArtifact(new Amulet("Амулет крутой", 1000, 7, "Эпический", "Звезда"));

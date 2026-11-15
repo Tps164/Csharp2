@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Csharp2.MagicShop.MagicShop;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Csharp2.MagicShop
 {
-    internal class MagicShop
+    internal class MagicShoping
     {
         public List<Artifact> inventory = new List<Artifact>();
 

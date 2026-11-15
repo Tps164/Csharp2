@@ -5,6 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Указываем главный класс запуска: -->
+    <StartupObject>Csharp2.Main1</StartupObject>
   </PropertyGroup>
 
 </Project>

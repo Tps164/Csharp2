@@ -11,7 +11,7 @@ namespace Csharp2.Theory.DelegatesAndEvents
     {
         public delegate void PriceChange(int price);
 
-        public PriceChange PriceChangeHandler { get; set; }
+        public PriceChange? PriceChangeHandler { get; set; }
 
         public void Start()
         {
@@ -24,7 +24,7 @@ namespace Csharp2.Theory.DelegatesAndEvents
             }
         }
 
-        public static void Main(string[] args)
+        public static void Run()
         {
             StockExchengeMonitor stockExchengeMonitor = new StockExchengeMonitor();
 
