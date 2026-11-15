@@ -18,11 +18,21 @@ namespace Csharp2.HighFrequencyTradeEngine
             orders.Add(order);
         }
 
-        public void PlacingOrder(Order order, Func<Order, decimal> calculateRules)
+        public void PlacingOrder(Order order, Func<Order, decimal> calculateRules, Func<Order, bool> securityCheck)
         {
-            decimal finalCost = calculateRules(order);
+            orders.Add(order);
 
-            if (order.CountPromotions >= 1000)
+            decimal tradeAmount = order.CountPromotions * order.BaseCost; // Посчитать стоимость самого актива
+
+            // Посчитать комиссию через процент из правила
+            decimal feePercent = calculateRules(order); // вернет 0.015m
+            decimal feeAmount = tradeAmount * feePercent; // размер комиссии в деньгах
+
+            decimal finalCost = tradeAmount + feeAmount; // Итоговая сумма к списанию с трейдера
+
+            decimal deficit = finalCost - order.CurrentBalance; // 94 760 - 53 000 = 41 760
+
+            if (securityCheck(order))
             {
                 BlockedOrder?.Invoke(order, "Слишком много акций!");
                 order.Status = "Заблокирован";
@@ -30,24 +40,25 @@ namespace Csharp2.HighFrequencyTradeEngine
             {
                 if (order.CurrentBalance < finalCost)
                 {
-                    FailureOrder?.Invoke(order, finalCost - order.CurrentBalance);
+                    FailureOrder?.Invoke(order, deficit);
                     order.Status = "Отклонен";
                 } else
                 {
                     order.CurrentBalance -= finalCost;
-                    SuccessOrder?.Invoke(order, finalCost);
+                    SuccessOrder?.Invoke(order, feeAmount);
                 }
             }
         }
 
         public List<Order> FilterOrders(Func<Order, bool> filter) // почему должно возвращаться bool?
         {
-            return orders.Where(filter).ToList();
+            return orders.Where(filter).ToList(); 
         }
 
         public decimal AggregationsOrders(Func<Order, bool> filter, Func<Order, decimal> selector) // чпочему у этих делегатов, возвращаемое значения bool и decimal? Where и Select их принимают? как это работает
         {
-            return orders.Where(filter).Select(selector).Sum(); // что мы можем вообще передавать в where и select?
+            return orders.Where(filter).Select(selector).Sum(); // Where возвращает bool(true/false) по каждому эл-ту(подходит или нет).
+                                                                // Where решает, брать объект или нет. Select выделяет какое то поле и выполняет всю цепочку чисто для него (.Select(b => b.BaseCost))
         }
 
 

@@ -11,7 +11,7 @@ namespace Csharp2
         public static void Main()
         {
             // 1. Биллинг подписок
-            SubscriptionBillingEngine.BillingMain.ProgramMain();
+            //SubscriptionBillingEngine.BillingMain.ProgramMain();
 
             // 2. Климат-контроль
             // SmartClimateControl.Program.ProgramMain2();
@@ -24,6 +24,9 @@ namespace Csharp2
 
             // 5. Стратегия (после устранения блокера)
             // Theory.Strategy.StrategyMain.Run();
+
+            // 6. Платформа трейдинга
+            HighFrequencyTradeEngine.TradeProgram.TradeMain();
         }
     }
 }

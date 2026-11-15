@@ -13,7 +13,7 @@ namespace Csharp2.HighFrequencyTradeEngine
 
         public void FailedNotification(Order order, decimal amount)
         {
-            Console.WriteLine($"Предупреждение о маржин-колле. Для покупки необходимо еще: {amount - order.CurrentBalance}"); // что такое маржин-колл?
+            Console.WriteLine($"Предупреждение о маржин-колле. Для покупки необходимо еще: {amount}"); // что такое маржин-колл?
         }
     }
 }
