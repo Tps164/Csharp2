@@ -10,9 +10,6 @@ namespace Csharp2.WarehouseFulfillmentCore
         {
         }
 
-        public override decimal CostCalculation()
-        {
-            return BaseCost * 1.5m;
-        }
+        public override decimal CostCalculation() => base.CostCalculation() * 1.5m; // (берем базовый расчет и умножаем)
     }
 }

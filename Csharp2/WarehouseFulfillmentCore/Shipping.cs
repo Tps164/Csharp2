@@ -28,6 +28,6 @@ namespace Csharp2.WarehouseFulfillmentCore
             Status = "На проверке";
         }
 
-        public abstract decimal CostCalculation(); 
+        public virtual decimal CostCalculation() => MassСargo * Distance * 0.1m;
     }
 }

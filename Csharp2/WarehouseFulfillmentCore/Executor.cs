@@ -28,21 +28,21 @@ namespace Csharp2.WarehouseFulfillmentCore
             {
                 return false;
             }
-
-            Console.WriteLine("Вы можете выбрать эту перевезку");
             return true;
         }
 
         public void TransportShipping(Shipping shipping)
         {
             TotalWeightCargo += shipping.MassСargo;
-            ChargeLevel -= 40;
+            decimal energy = shipping.CostCalculation();
+            ChargeLevel -= (int)energy;
         }
 
         public void CompensationShipping(Shipping shipping)
         {
             TotalWeightCargo -= shipping.MassСargo;
-            ChargeLevel += 40;
+            decimal energy = shipping.CostCalculation();
+            ChargeLevel += (int)energy;
         }
 
 
