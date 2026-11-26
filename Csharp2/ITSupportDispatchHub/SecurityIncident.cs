@@ -6,7 +6,7 @@ public class SecurityIncident : Incident
 {
     public int ThreatLevel { get; } // уровень угрозы безопасности
 
-    public SecurityIncident(string ticketId, string clientName, int sevetity, string status, int threatLevel) : base(ticketId, clientName, sevetity, status)
+    public SecurityIncident(string ticketId, string clientName, int sevetity, int threatLevel) : base(ticketId, clientName, sevetity)
     {
         if(threatLevel < 1 || threatLevel > 3)
         {

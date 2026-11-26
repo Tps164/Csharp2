@@ -4,7 +4,7 @@ namespace Csharp2.ITSupportDispatchHub;
 
 public class CriticalIncident : Incident
 {
-    public CriticalIncident(string ticketId, string clientName, int sevetity, string status) : base(ticketId, clientName, sevetity, status)
+    public CriticalIncident(string ticketId, string clientName, int sevetity) : base(ticketId, clientName, sevetity)
     {
     }
 
