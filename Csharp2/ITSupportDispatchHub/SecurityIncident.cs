@@ -18,6 +18,6 @@ public class SecurityIncident : Incident
 
     public override decimal CalculateResolutionWeight()
     {
-        return Sevetity * 5.0m; // увеличенный вес сложности для инцидентов безопасности
+        return Sevetity + (ThreatLevel * 5.0m); // увеличенный вес сложности для инцидентов безопасности
     }
 }
