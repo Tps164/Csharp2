@@ -25,12 +25,13 @@ namespace Csharp2.SubscriptionBillingEngine
 
             decimal finalCost = discountRules(user);
 
-            if(user.CurrentBalance >= finalCost) 
+            if (user.CurrentBalance >= finalCost)
             {
                 user.CurrentBalance -= finalCost;
                 user.IsActive = true;
                 SubscriptionRenewed?.Invoke(user, finalCost); // что будет с этим? все методы которые слушают событие SubscriptionRenewed, вызовуться, с этими аргументами?
-            } else
+            }
+            else
             {
                 user.IsActive = false;
                 ChargeFailed?.Invoke(user, finalCost - user.CurrentBalance);

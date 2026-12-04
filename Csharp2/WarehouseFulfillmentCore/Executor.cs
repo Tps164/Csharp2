@@ -11,7 +11,7 @@ namespace Csharp2.WarehouseFulfillmentCore
         public int MaxLoadCapacity { get; }
         public int ChargeLevel { get; private set; }
         public decimal TotalWeightCargo { get; private set; }
-        
+
         public Executor(int id, string model, int maxLoadCapacity, int chargeLevel, int totalWeigthCargo)
         {
             if (chargeLevel < 0 || chargeLevel > 100) throw new ArgumentException();
@@ -24,7 +24,7 @@ namespace Csharp2.WarehouseFulfillmentCore
 
         public bool ExamAcceptShipping(Shipping shipping)
         {
-            if(MaxLoadCapacity < shipping.MassСargo || ChargeLevel < 10)
+            if (MaxLoadCapacity < shipping.MassСargo || ChargeLevel < 10)
             {
                 return false;
             }

@@ -36,13 +36,15 @@ namespace Csharp2.HighFrequencyTradeEngine
             {
                 BlockedOrder?.Invoke(order, "Слишком много акций!");
                 order.Status = "Заблокирован";
-            } else
+            }
+            else
             {
                 if (order.CurrentBalance < finalCost)
                 {
                     FailureOrder?.Invoke(order, deficit);
                     order.Status = "Отклонен";
-                } else
+                }
+                else
                 {
                     order.CurrentBalance -= finalCost;
                     SuccessOrder?.Invoke(order, feeAmount);
@@ -52,7 +54,7 @@ namespace Csharp2.HighFrequencyTradeEngine
 
         public List<Order> FilterOrders(Func<Order, bool> filter) // почему должно возвращаться bool?
         {
-            return orders.Where(filter).ToList(); 
+            return orders.Where(filter).ToList();
         }
 
         public decimal AggregationsOrders(Func<Order, bool> filter, Func<Order, decimal> selector) // чпочему у этих делегатов, возвращаемое значения bool и decimal? Where и Select их принимают? как это работает

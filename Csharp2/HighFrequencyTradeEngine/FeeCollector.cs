@@ -9,7 +9,7 @@ namespace Csharp2.HighFrequencyTradeEngine
         public decimal CommissionsMoney { get; private set; }
         public void BrokerProfit(Order order, decimal amount)
         {
-            
+
             CommissionsMoney += amount;
         }
     }

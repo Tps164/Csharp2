@@ -24,7 +24,7 @@ namespace Csharp2.TransactionAlertEngine
 
             transactionProcessor.SuspiciousTransactionDetected += securityAuditService.OnSuspiciousTransactionDetected; // что делает эта строчка? 
             var t1 = new Transaction(1, "535353", 150000m, "Transfer", false);
-            
+
             // передаем: 1) объект, лямбду-проверку (Func), 3) причину
             transactionProcessor.Process(
                 t1,

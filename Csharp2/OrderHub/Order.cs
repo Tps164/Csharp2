@@ -16,7 +16,7 @@ namespace Csharp2.OrderHub
 
         public Order(int Id, string ClientName, decimal ItemPrice, decimal Weigth, decimal DistanceKm, string Status, IDeliveryStrategy deliveryStrategy)
         {
-            if(ItemPrice <= 0 || Weigth <= 0)
+            if (ItemPrice <= 0 || Weigth <= 0)
             {
                 throw new ArgumentException();
             }

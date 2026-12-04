@@ -7,6 +7,6 @@ namespace Csharp2.Theory.Strategy.Strategies
     internal interface IWeapon
     {
         void Shoot();
-    
+
     }
 }

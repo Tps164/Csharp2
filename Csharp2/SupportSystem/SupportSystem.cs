@@ -23,7 +23,7 @@ namespace Csharp2.SupportSystem
             ipAdreses.Add("10.0.0.5");
             ipAdreses.Add("192.168.1.1");
 
-            foreach(var el in ipAdreses)
+            foreach (var el in ipAdreses)
             {
                 Console.WriteLine(el);
             }
@@ -34,14 +34,14 @@ namespace Csharp2.SupportSystem
             tickets.Enqueue("Проблема с входом");
             tickets.Enqueue("Ошибка оплаты");
             tickets.Enqueue("Забыл пароль");
-   
+
         }
 
         public void removeTickets()
         {
             while (tickets.Count > 0)
             {
-                
+
                 string ticket = tickets.Dequeue(); // достали и сразу удалили из начала очереди
                 Console.WriteLine($"Оператор обрабатывает запрос: {ticket}");
             }

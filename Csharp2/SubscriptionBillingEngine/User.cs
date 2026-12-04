@@ -16,11 +16,11 @@ namespace Csharp2.SubscriptionBillingEngine
         {
             Id = id;
             Name = name;
-            
+
             if (baseCost <= 0) throw new ArgumentException();
             else BaseCost = baseCost;
 
-            if(currentBalance < 0) throw new ArgumentException();
+            if (currentBalance < 0) throw new ArgumentException();
             else CurrentBalance = currentBalance;
 
             IsActive = false;

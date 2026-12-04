@@ -6,7 +6,7 @@ namespace Csharp2.SubscriptionBillingEngine
 {
     internal class SendingNotifications
     {
-        
+
         // При успехе
         public void ReplenishmentSuccess(User user, decimal amount)
         {

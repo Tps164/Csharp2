@@ -22,7 +22,7 @@ namespace Csharp2.SmartClimateControl
             var r2 = new ClimateData("Гостинная", 22.0, 45, 600);
             var r3 = new ClimateData("Кухня", 25.0, 85, 1400);
             var r4 = new ClimateData("Спальня", 21.0, 50, 800);
-            
+
 
             climateHub.RecordMetrics(r1);
             climateHub.RecordMetrics(r2);
@@ -43,7 +43,7 @@ namespace Csharp2.SmartClimateControl
             }
 
             Console.WriteLine($"Средняя температура: {climateHub.ComputeAverage(b => b.Co2Level <= 900, b => b.Temperature):F1}°C");
-            
+
             Console.WriteLine($"Всего тревог: {emergencyNotificationService.AlarmCount}");
         }
     }

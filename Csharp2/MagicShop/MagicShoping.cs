@@ -9,7 +9,7 @@ namespace Csharp2.MagicShop
     {
         public List<Artifact> inventory = new List<Artifact>();
 
-       
+
         public void AddArtifact(Artifact artifact)
         {
             inventory.Add(artifact);
@@ -26,19 +26,19 @@ namespace Csharp2.MagicShop
         public void GetArtifactByCategory(string rarity)
         {
             var j = inventory.Where(x => x.GetRarity() == rarity).ToList();
-            
+
             Console.WriteLine("По редкости: \n");
-            foreach(var i in j)
+            foreach (var i in j)
             {
                 i.ShowInfo();
-            } 
+            }
         }
 
         public void GetMostPowerful()
         {
             var j = inventory.OrderByDescending(x => x.GetPower()).FirstOrDefault();
 
-            if(j != null)
+            if (j != null)
             {
                 Console.WriteLine($"Самый мощный артефакт в магазине: \n");
                 j.ShowInfo();
@@ -55,10 +55,10 @@ namespace Csharp2.MagicShop
         {
             var groups = inventory.GroupBy(x => x.GetRarity());
 
-            foreach(var group in groups)
+            foreach (var group in groups)
             {
                 Console.WriteLine($"Редкость: {group.Key}");
-                foreach(var item in group)
+                foreach (var item in group)
                 {
                     item.ShowInfo();
                 }
@@ -76,12 +76,12 @@ namespace Csharp2.MagicShop
             var cheapItems = inventory.OrderBy(x => x.GetPrice()).Take(count);
 
             Console.WriteLine($"Топ {count} самых дешевых товаров: ");
-            foreach(var item in cheapItems)
+            foreach (var item in cheapItems)
             {
                 item.ShowInfo();
             }
         }
 
-        
+
     }
 }

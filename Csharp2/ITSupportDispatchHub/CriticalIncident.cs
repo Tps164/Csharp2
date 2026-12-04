@@ -12,4 +12,4 @@ public class CriticalIncident : Incident
     {
         return Sevetity * 2.0m; // увеличенный вес сложности для критических инцидентов
     }
-}   
+}

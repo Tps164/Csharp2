@@ -36,13 +36,13 @@
 //     {
 //         if(incidentQueue.Dequeue())
 //         {
-            
+
 //         } else
 //         {
 //             incidentQueue.Dequeue();
-            
+
 //             int i = 0;
-            
+
 //             var b = engineers.Where(qualificationRule).Min(b => b.CurrentWorkload);
 
 //             if(b.CanTakeIncident() = true)

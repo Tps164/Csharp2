@@ -26,7 +26,7 @@ namespace Csharp2.FlightBookingRefundEngine
 
         public void BuyingTicket(Ticket ticket, Func<Ticket, decimal> calculation, Func<Ticket, bool> predicate) // делегат расчета сервисного сбора, и предикат допуска к рейсу
         {
-            if(predicate(ticket) == false)
+            if (predicate(ticket) == false)
             {
                 ticket.StatusTicket = "Анулирован службой безопасности";
                 SecuriryIntervantion?.Invoke(ticket, "Анулирован службой безопасности. Списание средст отменено");
@@ -34,11 +34,12 @@ namespace Csharp2.FlightBookingRefundEngine
 
             decimal finalCost = ticket.BasePrice + calculation(ticket);
 
-            if(ticket.PassengerBalance < finalCost)
+            if (ticket.PassengerBalance < finalCost)
             {
                 ticket.StatusTicket = "Отказано. На балансе недостаточно средст";
                 BookingFailed?.Invoke(ticket, finalCost - ticket.PassengerBalance);
-            } else
+            }
+            else
             {
                 ticket.PassengerBalance -= finalCost;
                 ticket.StatusTicket = "Забронирован";
@@ -52,13 +53,13 @@ namespace Csharp2.FlightBookingRefundEngine
         {
             decimal fine = fineCalculation(ticket);
 
-            if(fine > ticket.BasePrice)
+            if (fine > ticket.BasePrice)
             {
                 fine = ticket.BasePrice;
             }
 
             decimal amountRefunded = ticket.BasePrice - fine;
-            ticket.PassengerBalance =+ amountRefunded;
+            ticket.PassengerBalance = +amountRefunded;
             ticket.StatusTicket = "Возвращен";
             RefundProcessed?.Invoke(ticket, fine, amountRefunded);
 

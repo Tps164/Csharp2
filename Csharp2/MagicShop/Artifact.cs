@@ -10,7 +10,7 @@ namespace Csharp2.MagicShop.MagicShop
         private decimal price { get; set; }
         private int power;
         private string rarity;
-        
+
 
         public Artifact(string name, decimal price, int power, string rarity)
         {

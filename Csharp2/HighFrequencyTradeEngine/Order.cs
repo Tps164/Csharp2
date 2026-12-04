@@ -10,7 +10,7 @@ namespace Csharp2.HighFrequencyTradeEngine
 
         public int Id { get; }
         public string Name { get; }
-        public string TypeActive {  get; }
+        public string TypeActive { get; }
         public decimal BaseCost { get; }
         public decimal CurrentBalance { get; set; }
         public string Status { get; set; }

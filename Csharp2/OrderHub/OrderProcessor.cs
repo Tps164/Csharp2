@@ -24,7 +24,8 @@ namespace Csharp2.OrderHub
                 order.GetTotalCost();
                 order.Status = "Processed";
                 OrderProcessed?.Invoke(order); // если никто не подписался, программа не упадет, Invoke - оператор безопасного вызова
-            } catch (Exception ex)
+            }
+            catch (Exception ex)
             {
                 order.Status = "Failed";
                 OrderFailed?.Invoke(order, ex.Message); // вызываем ошибку, передаем заказ и текст ошибки

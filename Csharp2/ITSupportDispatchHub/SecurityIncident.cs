@@ -8,7 +8,7 @@ public class SecurityIncident : Incident
 
     public SecurityIncident(string ticketId, string clientName, int sevetity, int threatLevel) : base(ticketId, clientName, sevetity)
     {
-        if(threatLevel < 1 || threatLevel > 3)
+        if (threatLevel < 1 || threatLevel > 3)
         {
             throw new ArgumentException("Threat level must be between 1 and 5.");
         }

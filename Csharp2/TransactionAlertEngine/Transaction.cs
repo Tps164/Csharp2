@@ -7,7 +7,7 @@ namespace Csharp2.Transaction_Alert_Engine
 {
     internal class Transaction
     {
-        public int Id {  get; }
+        public int Id { get; }
         public string AccountNumber { get; }
         public decimal Amount { get; }
         public string Category { get; }
@@ -17,12 +17,12 @@ namespace Csharp2.Transaction_Alert_Engine
         {
             Id = id;
 
-            if (accountNumber == null || accountNumber == " ") throw new ArgumentException(); 
+            if (accountNumber == null || accountNumber == " ") throw new ArgumentException();
             else AccountNumber = accountNumber;
 
-            if(amount <= 0) throw new ArgumentException(); // встроенный класс ошибки(программа упадет, и выводит в консоль текст ошибки)
+            if (amount <= 0) throw new ArgumentException(); // встроенный класс ошибки(программа упадет, и выводит в консоль текст ошибки)
             else Amount = amount;
-            
+
             Category = category;
             this.isSuspicious = isSuspicious;
         }

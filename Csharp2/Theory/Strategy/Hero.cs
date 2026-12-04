@@ -12,7 +12,7 @@ namespace Csharp2.Theory.Strategy
     {
         private readonly string _name; // че это
         private IWeapon? _weapon;
-    
+
         public Hero(string name)
         {
             _name = name;
@@ -27,7 +27,7 @@ namespace Csharp2.Theory.Strategy
         {
             Console.WriteLine(">>>");
 
-            if(_weapon is null)
+            if (_weapon is null)
             {
                 Console.WriteLine($"{_name} can`t attack. Set a weapon.");
                 return;

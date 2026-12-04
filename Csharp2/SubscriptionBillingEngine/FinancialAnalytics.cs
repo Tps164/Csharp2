@@ -8,7 +8,7 @@ namespace Csharp2.SubscriptionBillingEngine
     {
         public decimal TotalAmount { get; private set; }
 
-        public void СountTotalAmount(User user, decimal chargedAmount) 
+        public void СountTotalAmount(User user, decimal chargedAmount)
         {
             TotalAmount += chargedAmount;
         }

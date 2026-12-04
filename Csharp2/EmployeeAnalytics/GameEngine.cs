@@ -15,7 +15,7 @@ namespace Csharp2.EmployeeAnalytics
                 .OrderBy(x => x.Age);
 
             Console.WriteLine("Выборка активных сотрудников с зарплатой более 70к: \n");
-            foreach(var i in averageEmployee)
+            foreach (var i in averageEmployee)
             {
                 i.ShowInfo();
             }
@@ -30,7 +30,7 @@ namespace Csharp2.EmployeeAnalytics
                 .ToList();
 
             Console.WriteLine("Список всех уникальных названий отделов: \n");
-            foreach(var i in uniqueDepartments)
+            foreach (var i in uniqueDepartments)
             {
                 Console.WriteLine(i);
             }
@@ -40,7 +40,7 @@ namespace Csharp2.EmployeeAnalytics
         {
             var groups = employees.GroupBy(x => x.Department);
 
-            foreach(var group in groups)
+            foreach (var group in groups)
             {
                 Console.WriteLine($"Отдел: {group.Key}");
                 Console.WriteLine($"Колво сотрудников: {group.Count()}");

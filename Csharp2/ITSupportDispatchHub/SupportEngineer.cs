@@ -11,7 +11,7 @@ public class SupportEngineer
 
     public SupportEngineer(int id, string name, decimal maxCapacity, decimal currentWorkLoad = 0m)
     {
-        if(maxCapacity < 0 && name == null) throw new ArgumentException();
+        if (maxCapacity < 0 && name == null) throw new ArgumentException();
         Id = id;
         Name = name;
         MaxCapacity = maxCapacity;
@@ -20,7 +20,7 @@ public class SupportEngineer
 
     public bool CanTakeIncident(Incident incident)
     {
-        if(CurrentWorkload + incident.CalculateResolutionWeight() <= MaxCapacity) return true;
+        if (CurrentWorkload + incident.CalculateResolutionWeight() <= MaxCapacity) return true;
         return false;
     }
 

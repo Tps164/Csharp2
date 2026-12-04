@@ -75,13 +75,14 @@ namespace Csharp2.SubscriptionBillingEngine // как в терминале пе
             var filter2 = billingEngine.CalculationTotalBalance(b => b.IsActive == true);
 
             Console.WriteLine($"Список заблокированных пользователей: ");
-            foreach (var el in filter1) {
+            foreach (var el in filter1)
+            {
                 Console.WriteLine($"Пользователь: {el.Name}");
             }
 
             Console.WriteLine($"Итоговый баланс пользователей с подписой: {filter2}");
 
-            Console.WriteLine($"Собрано средств за биллинг: { financialAnalytics.TotalAmount}");
+            Console.WriteLine($"Собрано средств за биллинг: {financialAnalytics.TotalAmount}");
         }
 
     }

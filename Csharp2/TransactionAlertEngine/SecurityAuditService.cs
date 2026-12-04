@@ -10,13 +10,13 @@ namespace Csharp2.TransactionAlertEngine
     {
         public int IncidentCount { get; private set; } // запретели менять
 
-        public void OnSuspiciousTransactionDetected(Transaction transaction, string reason) 
+        public void OnSuspiciousTransactionDetected(Transaction transaction, string reason)
         {
             IncidentCount++;
             Console.WriteLine($"Счетчик увеличен: {IncidentCount}");
             Console.WriteLine($"Детали транзакции: id: {transaction.Id}"); // как обратиться к полю?
 
         }
-        
+
     }
 }

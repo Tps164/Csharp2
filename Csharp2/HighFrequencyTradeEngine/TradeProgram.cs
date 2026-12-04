@@ -44,7 +44,7 @@ namespace Csharp2.HighFrequencyTradeEngine
 
 
             var list1 = tradingEngine.FilterOrders(b => b.Status == "Заблокирован");
-            foreach(var el in list1)
+            foreach (var el in list1)
             {
                 Console.WriteLine($"Ордер #{el.Id} | Трейдер: {el.Name} | Актив: {el.TypeActive} | Статус: {el.Status}");
             }

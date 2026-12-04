@@ -21,12 +21,12 @@ public class Incident
 
     public Incident(string ticketId, string clientName, int sevetity)
     {
-        if(ticketId == null && ticketId == "" && clientName == null && clientName == "")
+        if (ticketId == null && ticketId == "" && clientName == null && clientName == "")
         {
             throw new ArgumentException("ticketId and clientName cannot be null or empty.");
         }
 
-        if(sevetity < 1 || sevetity > 5)
+        if (sevetity < 1 || sevetity > 5)
         {
             throw new ArgumentException("Sevetity must be between 1 and 5.");
         }

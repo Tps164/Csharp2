@@ -3,12 +3,18 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Csharp2.SubscriptionBillingEngine;
+using Csharp2.CloudClusterOrchestrator;
 
 namespace Csharp2
 {
     internal class Main1
     {
-        public static void Main()
+        /*        
+        Нам нужно подождать завершения задачи перед выходом из программы ➔ пишем await.
+        Написали await внутри Main ➔ компилятор требует изменить заголовок Main на public static async Task Main().
+        */
+
+        public static async Task Main()
         {
             // 1. Биллинг подписок
             //SubscriptionBillingEngine.BillingMain.ProgramMain();
@@ -26,7 +32,13 @@ namespace Csharp2
             // Theory.Strategy.StrategyMain.Run();
 
             // 6. Платформа трейдинга
-            HighFrequencyTradeEngine.TradeProgram.TradeMain();
+            // HighFrequencyTradeEngine.TradeProgram.TradeMain();
+
+            // 7. Аренда серверов(vm)
+            // CloudClusterOrchestrator.CloudVMMain.ProgramCloudMain();
+            
+            // теория async/await
+            await Theory.AsyncandAwait.ResourceFetcherBenchmark.AsyncProgram.AsyncProgramMain();
         }
     }
 }
