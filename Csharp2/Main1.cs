@@ -38,7 +38,11 @@ namespace Csharp2
             // CloudClusterOrchestrator.CloudVMMain.ProgramCloudMain();
             
             // теория async/await
-            await Theory.AsyncandAwait.ResourceFetcherBenchmark.AsyncProgram.AsyncProgramMain();
+            // await Theory.AsyncandAwait.ResourceFetcherBenchmark.AsyncProgram.AsyncProgramMain();
+
+            // await Theory.AsyncandAwait.TaskWhenAll.QuoteAggregator.Program.QuoteProgramMain();
+
+            await Theory.InterceptingAsyncFailures.Program.ProgramFileMain();
         }
     }
 }
