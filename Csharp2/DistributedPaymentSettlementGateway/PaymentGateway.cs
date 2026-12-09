@@ -21,32 +21,36 @@ public class PaymentGateway // центральный диспетчер
 
     public void EnqueuePayment(PaymentTransaction tx)
     {
-        if(!idLog.Add(tx.TransactionId)) throw new InvalidOperationException();
+        if (!idLog.Add(tx.TransactionId)) 
+        {
+            throw new InvalidOperationException("Дубликат ID");
+        }
+        transactionsProcess.Enqueue(tx); // Обязательно добавляем в очередь!
     }
 
     public async Task ProcessQueueAsync(int terminalId, Func<PaymentTransaction, decimal> feePolicy, CancellationToken ct)
     {
-        if(!registerAvailableTerminals.TryGetValue(terminalId, out PaymentTerminal terminal)) throw new ArgumentException(); // че значит out PaymentTerminal terminal
-
-        while(transactionsProcess.Count != 0)
-        {
+        if (!registerAvailableTerminals.TryGetValue(terminalId, out var terminal) || terminal == null) throw new ArgumentException("Терминал не найден");
+        
+        while (transactionsProcess.Count > 0)
+        {   
             var tx = transactionsProcess.Dequeue();
             var fee = feePolicy(tx);
 
             try
             {
-                terminal.ProgressTransactionAsync(tx, fee, ct);
-
+                await terminal.ProgressTransactionAsync(tx, fee, ct);
                 tx.setStatus("Completed");
                 transactionArchive.Add(tx);
                 PaymentSuccessful?.Invoke(tx, fee);
-            } catch (OperationCanceledException)
+            }
+            catch (OperationCanceledException)
             {
                 tx.setStatus("Canceled");
                 transactionArchive.Add(tx);
                 PaymentFailed?.Invoke(tx, "Операция была отменена по таймауту или запросу клиента");
-                break;
-            } catch
+            }
+            catch
             {
                 tx.setStatus("Failed");
                 transactionArchive.Add(tx);
@@ -64,5 +68,9 @@ public class PaymentGateway // центральный диспетчер
         return transactionArchive.Where(filter).Sum(b => b.CalculateProcessingFee());
     }
 
+    // public override string ToString()
+    // {
+    //     return base.ToString();
+    // }
 
 }
