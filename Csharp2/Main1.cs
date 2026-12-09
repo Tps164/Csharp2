@@ -40,9 +40,14 @@ namespace Csharp2
             // теория async/await
             // await Theory.AsyncandAwait.ResourceFetcherBenchmark.AsyncProgram.AsyncProgramMain();
 
+            // TaskWhenAll
             // await Theory.AsyncandAwait.TaskWhenAll.QuoteAggregator.Program.QuoteProgramMain();
 
-            await Theory.InterceptingAsyncFailures.Program.ProgramFileMain();
+            // AsyncFailures
+            // await Theory.InterceptingAsyncFailures.Program.ProgramFileMain();
+
+            // CancellationToken
+            await Theory.AsyncandAwait.ReportGeneratorCancellation.ProgramMainGeneretor.MainGenerator();
         }
     }
 }
