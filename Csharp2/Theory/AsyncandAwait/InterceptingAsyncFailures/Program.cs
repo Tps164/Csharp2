@@ -20,7 +20,7 @@ public class Program
             Console.WriteLine($"ex: {ex}");
             if (allTasks.Exception != null)
             {
-                foreach (var el in allTasks.Exception.InnerExceptions) 
+                foreach (var el in allTasks.Exception.InnerExceptions)
                     Console.WriteLine($"ошибки: {el}");
             }
         }

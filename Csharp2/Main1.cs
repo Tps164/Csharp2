@@ -36,7 +36,7 @@ namespace Csharp2
 
             // 7. Аренда серверов(vm)
             // CloudClusterOrchestrator.CloudVMMain.ProgramCloudMain();
-            
+
             // теория async/await
             // await Theory.AsyncandAwait.ResourceFetcherBenchmark.AsyncProgram.AsyncProgramMain();
 
@@ -46,8 +46,11 @@ namespace Csharp2
             // AsyncFailures
             // await Theory.InterceptingAsyncFailures.Program.ProgramFileMain();
 
-            // CancellationToken
-            await Theory.AsyncandAwait.ReportGeneratorCancellation.ProgramMainGeneretor.MainGenerator();
+            // CancellationToken and CancellationTokenSourse(отмена задач)
+            // await Theory.AsyncandAwait.ReportGeneratorCancellation.ProgramMainGeneretor.MainGenerator();
+        
+            // CloudClusterOrchestrator
+            await CloudClusterOrchestrator.ProgramPayment.PaymentMain();
         }
     }
 }
