@@ -21,7 +21,7 @@ public class PaymentGateway // центральный диспетчер
 
     public void EnqueuePayment(PaymentTransaction tx)
     {
-        if (!idLog.Add(tx.TransactionId)) 
+        if (!idLog.Add(tx.TransactionId))
         {
             throw new InvalidOperationException("Дубликат ID");
         }
@@ -31,9 +31,9 @@ public class PaymentGateway // центральный диспетчер
     public async Task ProcessQueueAsync(int terminalId, Func<PaymentTransaction, decimal> feePolicy, CancellationToken ct)
     {
         if (!registerAvailableTerminals.TryGetValue(terminalId, out var terminal) || terminal == null) throw new ArgumentException("Терминал не найден");
-        
+
         while (transactionsProcess.Count > 0)
-        {   
+        {
             var tx = transactionsProcess.Dequeue();
             var fee = feePolicy(tx);
 

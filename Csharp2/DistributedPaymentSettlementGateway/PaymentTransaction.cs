@@ -21,16 +21,16 @@ public class PaymentTransaction
         return this.Amount *= 0.02m;
     }
 
-public PaymentTransaction(string transactionId, decimal amount, string currency)
-{
-    if (amount <= 0 || string.IsNullOrWhiteSpace(transactionId) || string.IsNullOrWhiteSpace(currency))
+    public PaymentTransaction(string transactionId, decimal amount, string currency)
     {
-        throw new ArgumentException("Недопустимые параметры транзакции.");
-    }
+        if (amount <= 0 || string.IsNullOrWhiteSpace(transactionId) || string.IsNullOrWhiteSpace(currency))
+        {
+            throw new ArgumentException("Недопустимые параметры транзакции.");
+        }
 
-    TransactionId = transactionId;
-    Amount = amount;
-    Currency = currency;
-    Status = "Pending";
-}
+        TransactionId = transactionId;
+        Amount = amount;
+        Currency = currency;
+        Status = "Pending";
+    }
 }

@@ -9,8 +9,15 @@ public class Cargo
     public string Type { get; }
     public decimal ProcessingCost { get; private set; }
 
-    public void CalculateProcessingCost()
+    public Cargo(int Id, int Weight, string Type)
     {
-        ProcessingCost = Weight * 1
+        this.Id = Id;
+        this.Weight = Weight;
+        this.Type = Type;
+    }
+
+    public virtual decimal CalculateProcessingCost()
+    {
+        return this.Weight * 10m;
     }
 }

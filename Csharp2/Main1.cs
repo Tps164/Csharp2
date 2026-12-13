@@ -48,7 +48,7 @@ namespace Csharp2
 
             // CancellationToken and CancellationTokenSourse(отмена задач)
             // await Theory.AsyncandAwait.ReportGeneratorCancellation.ProgramMainGeneretor.MainGenerator();
-        
+
             // CloudClusterOrchestrator
             await CloudClusterOrchestrator.ProgramPayment.PaymentMain();
         }
