@@ -5,7 +5,7 @@ namespace Csharp2.WebhookSenderWithLoadLimiting;
 
 public class ProgramMainWebhookServise
 {
-    public static async Task MainWebhookServise() // static нужен для того чтобы метод был доптупен везде
+    public static async Task MainWebhookServise() // static - принадлежит всему классу(без создания new)
     {
         System.Console.WriteLine("тест а");
 
@@ -39,8 +39,6 @@ public class ProgramMainWebhookServise
         System.Console.WriteLine($"Активные запросы: {dispatchController.ActiveRequests}");
         System.Console.WriteLine($"Максимальное колво запросов: {dispatchController.MaxObservedConcurency}");
 
-        sw.Restart();
-
 
 
         System.Console.WriteLine("тест б");
@@ -49,7 +47,7 @@ public class ProgramMainWebhookServise
         using var cts = new CancellationTokenSource();
         cts.CancelAfter(600);
 
-        sw.Start();
+        sw.Restart();
         
         var result2 = await dispatchController2.BulkMailingAsync(webhookNotifications, 3, cts.Token);
 
