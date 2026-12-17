@@ -11,6 +11,11 @@ public class ProviderConfiguration
 
     public ProviderConfiguration(string name, int responceTimeMs, decimal price, bool flag)
     {
+        if (string.IsNullOrWhiteSpace(name) || price < 0 || responceTimeMs <= 0)
+        {
+            throw new ArgumentException();
+        }
+
         this.ServiceName = name;
         this.ResponceTimeMs = responceTimeMs;
         this.Price = price;

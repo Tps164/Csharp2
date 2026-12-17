@@ -14,10 +14,10 @@ public class ProgramMainCargo
         List<Cargo> cargos = new()
         {
             new Cargo(1, 300, "Обычный"),
-            RefrigeratedCargo(3, 150, "Пластиковый"),
-            DangerousCargo(4, 600, "Топливо", 5),
-            DangerousCargo(5, 570, "Ядерный", 10),
-            RefrigeratedCargo(2, 900, "Стеклянный"),
+            new RefrigeratedCargo(3, 150, "Пластиковый"),
+            new DangerousCargo(4, 600, "Топливо", 5),
+            new DangerousCargo(5, 570, "Ядерный", 10),
+            new RefrigeratedCargo(2, 900, "Стеклянный"),
 
         };
 

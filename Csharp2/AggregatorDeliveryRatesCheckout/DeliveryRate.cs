@@ -10,7 +10,7 @@ public class DeliveryRate
 
     public DeliveryRate(string name, decimal price, int responceTimeMs)
     {
-        if (string.IsNullOrWhiteSpace(name) || price < 0 && responceTimeMs <= 0)
+        if (string.IsNullOrWhiteSpace(name) || price < 0 || responceTimeMs <= 0)
         {
             throw new ArgumentException();
         }

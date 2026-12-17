@@ -28,12 +28,12 @@ public class ProgramMainDeliveryClient
 
         var sw = Stopwatch.StartNew(); // запускаем секундомер
 
-        var provadersgood = await shippingCalculationService.PollingAllProviders(providers, cts.Token);
+        var provadersgood = await shippingCalculationService.PollingAllProvidersAsync(providers, cts.Token);
 
         sw.Stop();
         System.Console.WriteLine($"прошедшее время: {sw.ElapsedMilliseconds}");
 
-        var res1 = provadersgood.Take(2).ToList();
+        var res1 = provadersgood.ToList();
 
         System.Console.WriteLine($"список всех тарифов: ");
 
@@ -54,7 +54,7 @@ public class ProgramMainDeliveryClient
         ctsAbort.CancelAfter(200);
 
         sw.Restart();
-        var provaders2 = await shippingCalculationService.PollingAllProviders(providers, ctsAbort.Token);
+        var provaders2 = await shippingCalculationService.PollingAllProvidersAsync(providers, ctsAbort.Token);
 
         sw.Stop();
         System.Console.WriteLine($"прошедшее время: {sw.ElapsedMilliseconds}, колво полученных тарифов: {provaders2.Count}");

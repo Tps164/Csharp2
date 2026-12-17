@@ -50,7 +50,16 @@ namespace Csharp2
             // await Theory.AsyncandAwait.ReportGeneratorCancellation.ProgramMainGeneretor.MainGenerator();
 
             // CloudClusterOrchestrator
-            await CloudClusterOrchestrator.ProgramPayment.PaymentMain();
+            // await CloudClusterOrchestrator.ProgramPayment.PaymentMain();
+
+            // AggregatorDeliveryRatesCheckout (async/await/cancel)
+            // await AggregatorDeliveryRatesCheckout.ProgramMainDeliveryClient.DeliveryClientMain();
+
+            // async практика
+            // await ReadingDataFromFastReplica.ReplicsProgramMain.ReplicsMain();
+
+            // SemaphoreSlim(турникет)
+            await WebhookSenderWithLoadLimiting.ProgramMainWebhookServise.MainWebhookServise();
         }
     }
 }

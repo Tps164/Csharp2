@@ -29,7 +29,7 @@ public class ShippingCalculationService
         }
     }
 
-    public async Task<List<DeliveryRate?>> PollingAllProvidersAsync(IEnumerable<ProviderConfiguration> providers, CancellationToken ct)
+    public async Task<List<DeliveryRate>> PollingAllProvidersAsync(IEnumerable<ProviderConfiguration> providers, CancellationToken ct)
     {
         /*
         Если параметр IEnumerable - значит что метод примет любую коллекцию, без права менять ее состав(Add/Remove)
@@ -43,7 +43,13 @@ public class ShippingCalculationService
         //     provgood.Add(t);
         // }
 
-        var list = providers.Select(b => PollingSingleProvider(b, ct)).ToList(); // ПОЧЕМУ ТУТ МЫ ИСП SELECT ВМЕСТО WHERE?
+
+        /*
+            .Where() - фильтр.
+            .Select() - трансформация
+        */
+
+        var list = providers.Select(b => PollingSingleProviderAsync(b, ct)).ToList();
         // Select() - ленивый, он ниче не запускает пока не начнут перебирать.
         // ToList() - прокручивает коллекцию прямо щас. таймера запустились одновременно
 
